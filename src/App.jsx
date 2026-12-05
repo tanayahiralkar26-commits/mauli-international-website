@@ -453,10 +453,12 @@ function Homepage() {
                           type="button"
                           className="product-image"
                           style={{
-                            backgroundImage: product.image_url
-                              ? `url("${product.image_url}")`
-                              : 'none',
-                          }}
+  backgroundImage: product.image_url
+    ? `url("${product.image_url}?auto=format&fit=crop&w=800&q=80")`
+    : 'none',
+  backgroundSize: 'cover',
+  backgroundPosition: 'center',
+}}
                           onClick={() => setSelectedProduct(product)}
                           aria-label={`${labels.view}: ${getProductName(product)}`}
                         >
